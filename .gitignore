@@ -1,0 +1,32 @@
+# Python environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Source images: local, large, never commit
+input/*
+!input/.gitkeep
+
+# Prepared output images: generated, never commit
+output/*
+!output/.gitkeep
+!output/meals/
+!output/foods/
+output/meals/*
+output/foods/*
+!output/meals/.gitkeep
+!output/foods/.gitkeep
+
+# Generated manifests
+manifests/*.csv
+!manifests/.gitkeep
+
+# Temporary files
+*.tmp
