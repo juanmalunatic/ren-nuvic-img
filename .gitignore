@@ -24,9 +24,5 @@ output/foods/*
 !output/meals/.gitkeep
 !output/foods/.gitkeep
 
-# Generated manifests
-manifests/*.csv
-!manifests/.gitkeep
-
 # Temporary files
 *.tmp
