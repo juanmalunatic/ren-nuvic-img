@@ -25,8 +25,9 @@ database, or process image contents.
 └── .gitignore
 ```
 
-Generated image files are ignored by Git. The script creates missing
-`output/` and `manifests/` directories.
+Generated image files and CSV manifests are ignored by Git. The script creates
+`manifests/meals.csv` and `manifests/foods.csv` locally as needed, along with
+missing `output/` and `manifests/` directories.
 
 ## Usage
 
@@ -58,6 +59,11 @@ original_name,food_id,image_path
 ingredient_45.webp,45,foods/Z9y8X7w6V5u4T3s2R1q0P9o8N7m6L5k4J3i2H1g0.webp
 ```
 
+These CSV files are final delivery artifacts and must not be committed to this
+public repository. They contain the business-ID-to-object-key mapping.
+Publishing that mapping would defeat the protection against trivial URL
+enumeration provided by the opaque object names.
+
 `image_path` is the R2 object key to use during upload, not a full public URL.
 Each basename is a cryptographically secure random 40-character alphanumeric
 token. Opaque names prevent trivial enumeration; they are not access control.
@@ -80,14 +86,25 @@ Read the command summary and compare its `Valid input files` count with the
 number of current source files. In PowerShell, counts can also be checked with:
 
 ```powershell
-(Get-ChildItem input -File -Filter 'dish_*.webp').Count
+@(Get-ChildItem input -File | Where-Object {
+    $_.Name -cmatch '^dish_[1-9][0-9]*\.webp$'
+}).Count
 (Import-Csv manifests/meals.csv).Count
 (Get-ChildItem output/meals -File -Filter '*.webp').Count
 ```
 
-For ingredients, substitute `ingredient_*.webp`, `foods.csv`, and
-`output/foods`. A manifest can contain more rows than the current input set
-because valid prior mappings are deliberately retained.
+For ingredients:
+
+```powershell
+@(Get-ChildItem input -File | Where-Object {
+    $_.Name -cmatch '^ingredient_[1-9][0-9]*\.webp$'
+}).Count
+(Import-Csv manifests/foods.csv).Count
+(Get-ChildItem output/foods -File -Filter '*.webp').Count
+```
+
+A manifest can contain more rows than the current input set because valid prior
+mappings are deliberately retained.
 
 ## Tests
 

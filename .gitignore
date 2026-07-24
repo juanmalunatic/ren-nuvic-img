@@ -24,5 +24,9 @@ output/foods/*
 !output/meals/.gitkeep
 !output/foods/.gitkeep
 
+# Generated manifests: local delivery artifacts, never commit
+manifests/*.csv
+!manifests/.gitkeep
+
 # Temporary files
 *.tmp
